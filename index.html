@@ -1,33 +1,65 @@
 <!doctype html>
-<html class="no-js" lang="">
-
+<html class="no-js" lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
+  <title>Карты регионов РФ — сравнение библиотек</title>
+  <meta name="description" content="Демо карт субъектов РФ: Leaflet, MapLibre GL, OpenLayers">
   <link rel="stylesheet" href="css/style.css">
-  <meta name="description" content="">
-
-  <meta property="og:title" content="">
-  <meta property="og:type" content="">
-  <meta property="og:url" content="">
-  <meta property="og:image" content="">
-  <meta property="og:image:alt" content="">
-
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.png">
-
   <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#f7f5f2">
 </head>
+<body class="page-maps">
 
-<body>
+  <main>
+    <h1>Карты регионов РФ</h1>
+    <p class="lead">
+      Четыре варианта одной и той же геометрии (83 субъекта, упрощённые границы).
+      Каждая библиотека показана в своём сильном режиме: растровая подложка и SVG, WebGL с DEM и 3D, стиль из mapcn (OpenFreeMap), Canvas и координатная сетка.
+      Наведите курсор на регион — всплывает условная статистика.
+    </p>
 
-  <!-- Add your site or application content here -->
-  <p>Hello world! This is HTML5 Boilerplate.</p>
-  <script src="js/app.js"></script>
+    <p id="load-error" class="load-error" hidden></p>
+
+    <section class="map-section" aria-labelledby="m-leaflet">
+      <h2 id="m-leaflet">Leaflet</h2>
+      <p class="lib">Растровая подложка CARTO (Positron) и вектор в SVG: приглушённая «атласная» палитра, тонкие светлые границы, лёгкая тень. Подложка: © OpenStreetMap, © CARTO.</p>
+      <div class="map-panel map-panel--tall map-panel--leaflet">
+        <div id="map-leaflet" class="map-canvas map-canvas--leaflet" role="img" aria-label="Карта Leaflet"></div>
+      </div>
+    </section>
+
+    <section class="map-section" aria-labelledby="m-maplibre">
+      <h2 id="m-maplibre">MapLibre GL JS</h2>
+      <p class="lib">WebGL: <code>raster-dem</code> (Terrarium) и <code>hillshade</code>, <code>fill-extrusion</code> со спокойным сине-серым градиентом по «рельефу», мягкий ореол границ, <code>feature-state</code> для наведения. Камера сверху (<code>pitch: 0</code>), чтобы РФ не обрезалась.</p>
+      <div class="map-panel map-panel--tall map-panel--maplibre">
+        <div id="map-maplibre" class="map-canvas map-canvas--maplibre" role="img" aria-label="Карта MapLibre"></div>
+      </div>
+    </section>
+
+    <section class="map-section" aria-labelledby="m-mapcn">
+      <h2 id="m-mapcn">MapCN style (MapLibre)</h2>
+      <p class="lib">Стиль из документации <code>mapcn.vercel.app</code>: <code>OpenFreeMap liberty</code> как базовая карта + полигоны РФ поверх, hover через <code>feature-state</code>. Подложка: OpenFreeMap / OpenStreetMap.</p>
+      <div class="map-panel map-panel--tall map-panel--mapcn">
+        <div id="map-mapcn" class="map-canvas map-canvas--mapcn" role="img" aria-label="Карта MapCN style"></div>
+      </div>
+    </section>
+
+    <section class="map-section" aria-labelledby="m-ol">
+      <h2 id="m-ol">OpenLayers</h2>
+      <p class="lib">Canvas-вектор: слой <code>Graticule</code> (меридианы и параллели), зелёная «топо»-палитра по «высоте», двойной контур (ореол + линия), <code>Overlay</code> для подсказки.</p>
+      <div class="map-panel map-panel--tall map-panel--ol">
+        <div id="map-openlayers" class="map-canvas map-canvas--ol" role="img" aria-label="Карта OpenLayers"></div>
+      </div>
+    </section>
+
+    <p class="meta">
+      Пример региона в данных: <span id="data-sample">—</span>.
+      Границы: GADM 4.1, упрощение ~2% (mapshaper), только демонстрация.
+    </p>
+  </main>
 
 </body>
-
 </html>
